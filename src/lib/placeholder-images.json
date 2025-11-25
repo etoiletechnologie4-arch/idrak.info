@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "article-1",
+      "description": "A modern cityscape with new infrastructure projects.",
+      "imageUrl": "https://images.unsplash.com/photo-1687082448188-8859bbf457e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaXR5JTIwaW5mcmFzdHJ1Y3R1cmV8ZW58MHx8fHwxNzY0MDMxMjM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city infrastructure"
+    },
+    {
+      "id": "article-2",
+      "description": "A conference room with delegates discussing.",
+      "imageUrl": "https://images.unsplash.com/photo-1560439514-4e9645039924?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxidXNpbmVzcyUyMGNvbmZlcmVuY2V8ZW58MHx8fHwxNzY0MDMwMjU5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business conference"
+    },
+    {
+      "id": "article-3",
+      "description": "Online shopping cart on a laptop screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1665686310429-ee43624978fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxvbmxpbmUlMjBzaG9wcGluZ3xlbnwwfHx8fDE3NjM5OTM0MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "online shopping"
+    },
+    {
+      "id": "article-4",
+      "description": "A student learning on a tablet in a modern classroom.",
+      "imageUrl": "https://images.unsplash.com/photo-1632154131780-93817e5beb2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkaWdpdGFsJTIwZWR1Y2F0aW9ufGVufDB8fHx8MTc2NDAzMTIzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital education"
+    },
+    {
+      "id": "article-5",
+      "description": "A futuristic battery with a glowing core.",
+      "imageUrl": "https://images.unsplash.com/photo-1633194883650-df448a10d554?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiYXR0ZXJ5JTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3NjQwMzEyMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "battery technology"
+    },
+    {
+      "id": "article-6",
+      "description": "Interior of a modern art museum.",
+      "imageUrl": "https://images.unsplash.com/photo-1603750003385-3342231a1ff1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhcnQlMjBtdXNldW18ZW58MHx8fHwxNzYzOTgwNTg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "art museum"
+    },
+    {
+      "id": "article-7",
+      "description": "A melting glacier under a dramatic sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1593349783603-654a7069d88d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjbGltYXRlJTIwY2hhbmdlfGVufDB8fHx8MTc2NDAzMTIzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "climate change"
+    },
+    {
+      "id": "article-8",
+      "description": "A world map made of digital connections.",
+      "imageUrl": "https://images.unsplash.com/photo-1584931423298-c576fda54bd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxnbG9iYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2Mzk2OTM2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "global network"
+    },
+    {
+      "id": "article-9",
+      "description": "A robot and a human shaking hands.",
+      "imageUrl": "https://images.unsplash.com/photo-1678995632928-298d05d41671?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8QUklMjBodW1hbnxlbnwwfHx8fDE3NjQwMzEyMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "AI human"
+    },
+    {
+      "id": "article-10",
+      "description": "A group of young people collaborating on a project.",
+      "imageUrl": "https://images.unsplash.com/photo-1624797432677-6f803a98acb3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx5b3VuZyUyMGVudHJlcHJlbmV1cnN8ZW58MHx8fHwxNzY0MDMxMjM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "young entrepreneurs"
+    },
+    {
+      "id": "article-11",
+      "description": "A person wearing a hoodie in front of a computer with code.",
+      "imageUrl": "https://images.unsplash.com/photo-1667372283587-e1557c08aca4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzYzOTkzMzcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital security"
+    },
+    {
+      "id": "article-12",
+      "description": "A calm and modern office space focused on well-being.",
+      "imageUrl": "https://images.unsplash.com/photo-1758874384318-d5653079a0e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvZmZpY2UlMjB3ZWxsbmVzc3xlbnwwfHx8fDE3NjQwMzEyMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office wellness"
+    }
+  ]
 }
