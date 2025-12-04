@@ -1,0 +1,151 @@
+'use client';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { categories } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
+
+const articleSchema = z.object({
+  title: z.string().min(5, 'العنوان يجب أن يكون 5 أحرف على الأقل').max(100, 'العنوان يجب أن يكون أقل من 100 حرف'),
+  content: z.string().min(50, 'المحتوى يجب أن يكون 50 حرفًا على الأقل'),
+  author: z.string().min(3, 'اسم الكاتب يجب أن يكون 3 أحرف على الأقل'),
+  categorySlug: z.string({ required_error: 'الرجاء اختيار قسم' }),
+});
+
+type ArticleFormValues = z.infer<typeof articleSchema>;
+
+export default function ArticleForm() {
+  const { toast } = useToast();
+  const router = useRouter();
+  
+  const form = useForm<ArticleFormValues>({
+    resolver: zodResolver(articleSchema),
+    defaultValues: {
+      title: '',
+      content: '',
+      author: 'فريق التحرير',
+    },
+  });
+
+  function onSubmit(data: ArticleFormValues) {
+    console.log(data);
+    // Here you would typically call an API to save the article
+    toast({
+      title: "تم حفظ المقال بنجاح!",
+      description: `تم إنشاء المقال "${data.title}".`,
+    });
+    router.push('/admin');
+  }
+
+  // Flatten categories for the select dropdown
+  const flattenedCategories = categories.flatMap(cat => 
+    cat.subCategories ? cat.subCategories : cat
+  );
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <FormField
+          control={form.control}
+          name="title"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>العنوان</FormLabel>
+              <FormControl>
+                <Input placeholder="عنوان المقال..." {...field} />
+              </FormControl>
+              <FormDescription>
+                هذا هو العنوان الرئيسي الذي سيظهر في الموقع.
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="categorySlug"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>القسم</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="اختر قسمًا للمقال..." />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {flattenedCategories.map(cat => (
+                    <SelectItem key={cat.slug} value={cat.slug}>
+                      {cat.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormDescription>
+                اختر القسم المناسب لهذا المقال.
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="content"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>المحتوى</FormLabel>
+              <FormControl>
+                <Textarea
+                  placeholder="اكتب محتوى المقال هنا..."
+                  className="min-h-[200px]"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="author"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>الكاتب</FormLabel>
+              <FormControl>
+                <Input placeholder="اسم كاتب المقال..." {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <div className="flex justify-end gap-4">
+            <Button type="button" variant="outline" onClick={() => router.push('/admin')}>
+                إلغاء
+            </Button>
+            <Button type="submit">حفظ المقال</Button>
+        </div>
+      </form>
+    </Form>
+  );
+}

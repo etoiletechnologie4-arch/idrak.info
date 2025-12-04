@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Newspaper, LayoutList, PlusCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ArticleDataTable from '@/components/admin/ArticleDataTable';
+import Link from 'next/link';
 
 export default async function AdminDashboard() {
   const articles = await getArticles();
@@ -13,9 +14,11 @@ export default async function AdminDashboard() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <h1 className="font-headline text-4xl font-bold">لوحة التحكم</h1>
-        <Button>
-          <PlusCircle className="me-2" />
-          أضف مقال جديد
+        <Button asChild>
+          <Link href="/admin/articles/new">
+            <PlusCircle className="me-2" />
+            أضف مقال جديد
+          </Link>
         </Button>
       </div>
 
