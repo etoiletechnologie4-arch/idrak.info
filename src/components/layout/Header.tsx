@@ -5,6 +5,7 @@ import { Button } from '../ui/button';
 import { User } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import AdBanner from './AdBanner';
+import Link from 'next/link';
 
 export default function Header() {
   return (
@@ -33,6 +34,9 @@ export default function Header() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>الملف الشخصي</DropdownMenuItem>
                   <DropdownMenuItem>الإعدادات</DropdownMenuItem>
+                  <Link href="/admin">
+                    <DropdownMenuItem>لوحة التحكم</DropdownMenuItem>
+                  </Link>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>تسجيل الخروج</DropdownMenuItem>
               </DropdownMenuContent>
