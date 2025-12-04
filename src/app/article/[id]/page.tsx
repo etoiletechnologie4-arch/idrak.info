@@ -1,7 +1,6 @@
 import { getArticleById, getCategoryBySlug } from '@/lib/data';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import ArticleSummary from '@/components/ArticleSummary';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
@@ -69,9 +68,6 @@ export default async function ArticlePage({ params }: { params: { id: string } }
         ))}
       </div>
 
-      <div className="mt-12 border-t pt-8">
-        <ArticleSummary content={article.content} />
-      </div>
     </article>
   );
 }
