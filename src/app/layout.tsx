@@ -35,6 +35,7 @@ export default function RootLayout({
             </main>
             <footer className="mt-auto border-t p-4 text-center text-sm text-muted-foreground">
               <p>&copy; {new Date().getFullYear()} Al-Akhbar. All rights reserved.</p>
+              <p>Dévellopé par Étoile Tech</p>
             </footer>
           </SidebarInset>
         </SidebarProvider>
