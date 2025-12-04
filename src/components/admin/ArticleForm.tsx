@@ -22,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { categories } from '@/lib/data';
+import { categories, addArticle } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
@@ -48,14 +48,23 @@ export default function ArticleForm() {
     },
   });
 
-  function onSubmit(data: ArticleFormValues) {
-    console.log(data);
-    // Here you would typically call an API to save the article
-    toast({
-      title: "تم حفظ المقال بنجاح!",
-      description: `تم إنشاء المقال "${data.title}".`,
-    });
-    router.push('/admin');
+  async function onSubmit(data: ArticleFormValues) {
+    try {
+      await addArticle(data);
+      toast({
+        title: "تم حفظ المقال بنجاح!",
+        description: `تم إنشاء المقال "${data.title}".`,
+      });
+      // Redirect to the admin page after a short delay to allow data to refresh
+      router.push('/admin');
+      router.refresh(); // This will re-fetch data on the server
+    } catch (error) {
+       toast({
+        variant: "destructive",
+        title: "حدث خطأ!",
+        description: "لم يتم حفظ المقال. الرجاء المحاولة مرة أخرى.",
+      });
+    }
   }
 
   // Flatten categories for the select dropdown

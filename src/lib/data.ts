@@ -39,7 +39,7 @@ export const categories: Category[] = [
     { name: 'تحقيقات', slug: 'investigations', icon: FileSearch },
 ];
 
-export const articles: Article[] = [
+export let articles: Article[] = [
   {
     id: '1',
     title: 'خطة طموحة لتطوير البنية التحتية في العاصمة',
@@ -186,4 +186,16 @@ export function getCategoryBySlug(slug: string): Category | undefined {
         }
     }
     return undefined;
+}
+
+export async function addArticle(data: Omit<Article, 'id' | 'date' | 'imageId'>): Promise<Article> {
+    const newId = (articles.length + 1).toString();
+    const newArticle: Article = {
+      ...data,
+      id: newId,
+      date: new Date().toISOString(),
+      imageId: `article-${(Math.floor(Math.random() * 12) + 1)}`, // Assign a random existing image
+    };
+    articles.unshift(newArticle); // Add to the beginning of the array
+    return newArticle;
 }
