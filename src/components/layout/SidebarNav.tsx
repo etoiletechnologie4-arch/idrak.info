@@ -25,7 +25,7 @@ export default function SidebarNav() {
     if (category.subCategories) {
       const isChildActive = category.subCategories.some(sub => pathname === `/category/${sub.slug}`);
       return (
-        <Accordion type="single" collapsible defaultValue={isChildActive ? category.slug : undefined}>
+        <Accordion key={category.slug} type="single" collapsible defaultValue={isChildActive ? category.slug : undefined}>
           <AccordionItem value={category.slug} className="border-none">
             <SidebarMenuItem className="p-0">
                 <AccordionTrigger
