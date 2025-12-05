@@ -46,6 +46,7 @@ export default function SidebarNav() {
                   <li key={sub.slug}>
                     <Link href={`/category/${sub.slug}`} passHref>
                         <SidebarMenuSubButton
+                          asChild
                           isActive={pathname === `/category/${sub.slug}`}
                           className="w-full justify-start"
                         >
