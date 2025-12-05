@@ -50,8 +50,10 @@ export default function SidebarNav() {
                           isActive={pathname === `/category/${sub.slug}`}
                           className="w-full justify-start"
                         >
-                          <sub.icon className="h-4 w-4 shrink-0" />
-                          <span className="truncate">{sub.name}</span>
+                          <>
+                            <sub.icon className="h-4 w-4 shrink-0" />
+                            <span className="truncate">{sub.name}</span>
+                          </>
                         </SidebarMenuSubButton>
                     </Link>
                   </li>
