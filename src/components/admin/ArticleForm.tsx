@@ -25,12 +25,15 @@ import {
 import { categories, addArticle } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Image from 'next/image';
 
 const articleSchema = z.object({
   title: z.string().min(5, 'العنوان يجب أن يكون 5 أحرف على الأقل').max(100, 'العنوان يجب أن يكون أقل من 100 حرف'),
   content: z.string().min(50, 'المحتوى يجب أن يكون 50 حرفًا على الأقل'),
   author: z.string().min(3, 'اسم الكاتب يجب أن يكون 3 أحرف على الأقل'),
   categorySlug: z.string({ required_error: 'الرجاء اختيار قسم' }),
+  imageId: z.string({ required_error: 'الرجاء اختيار صورة' }),
 });
 
 type ArticleFormValues = z.infer<typeof articleSchema>;
@@ -113,6 +116,42 @@ export default function ArticleForm() {
               </Select>
               <FormDescription>
                 اختر القسم المناسب لهذا المقال.
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="imageId"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>صورة المقال</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="اختر صورة للمقال..." />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {PlaceHolderImages.map(image => (
+                    <SelectItem key={image.id} value={image.id}>
+                      <div className="flex items-center gap-4">
+                        <Image
+                          src={image.imageUrl}
+                          alt={image.description}
+                          width={40}
+                          height={40}
+                          className="h-10 w-10 rounded-md object-cover"
+                        />
+                        <span>{image.description}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormDescription>
+                اختر الصورة التي ستمثل هذا المقال.
               </FormDescription>
               <FormMessage />
             </FormItem>

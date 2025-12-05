@@ -188,13 +188,12 @@ export function getCategoryBySlug(slug: string): Category | undefined {
     return undefined;
 }
 
-export async function addArticle(data: Omit<Article, 'id' | 'date' | 'imageId'>): Promise<Article> {
+export async function addArticle(data: Omit<Article, 'id' | 'date'>): Promise<Article> {
     const newId = (articles.length + 1).toString();
     const newArticle: Article = {
       ...data,
       id: newId,
       date: new Date().toISOString(),
-      imageId: `article-${(Math.floor(Math.random() * 12) + 1)}`, // Assign a random existing image
     };
     articles.unshift(newArticle); // Add to the beginning of the array
     return newArticle;
