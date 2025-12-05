@@ -44,7 +44,7 @@ export default function SidebarNav() {
               <SidebarMenuSub>
                 {category.subCategories.map(sub => (
                   <SidebarMenuItem key={sub.slug}>
-                    <Link href={`/category/${sub.slug}`} legacyBehavior passHref>
+                    <Link href={`/category/${sub.slug}`} passHref>
                         <SidebarMenuSubButton
                           as="a"
                           isActive={pathname === `/category/${sub.slug}`}
