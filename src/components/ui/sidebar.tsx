@@ -711,11 +711,12 @@ SidebarMenuSubItem.displayName = "SidebarMenuSubItem"
 const SidebarMenuSubButton = React.forwardRef<
   HTMLAnchorElement,
   React.ComponentProps<"a"> & {
-    as?: "a" | "button"
+    asChild?: boolean
     size?: "sm" | "md"
     isActive?: boolean
   }
->(({ as: Comp = "a", size = "md", isActive, className, ...props }, ref) => {
+>(({ asChild = false, size = "md", isActive, className, ...props }, ref) => {
+  const Comp = asChild ? Slot : "a"
   return (
     <Comp
       ref={ref}

@@ -44,15 +44,14 @@ export default function SidebarNav() {
               <SidebarMenuSub>
                 {category.subCategories.map(sub => (
                   <SidebarMenuItem key={sub.slug}>
-                    <Link href={`/category/${sub.slug}`} passHref>
-                        <SidebarMenuSubButton
-                          as="a"
-                          isActive={pathname === `/category/${sub.slug}`}
-                          className="w-full justify-start"
-                        >
-                            <sub.icon className="h-4 w-4 shrink-0" />
-                            <span className="truncate">{sub.name}</span>
-                        </SidebarMenuSubButton>
+                    <Link href={`/category/${sub.slug}`} asChild>
+                      <SidebarMenuSubButton
+                        isActive={pathname === `/category/${sub.slug}`}
+                        className="w-full justify-start"
+                      >
+                          <sub.icon className="h-4 w-4 shrink-0" />
+                          <span className="truncate">{sub.name}</span>
+                      </SidebarMenuSubButton>
                     </Link>
                   </SidebarMenuItem>
                 ))}
@@ -65,12 +64,10 @@ export default function SidebarNav() {
 
     return (
       <SidebarMenuItem key={category.slug}>
-        <Link href={`/category/${category.slug}`} passHref>
-          <SidebarMenuButton isActive={isActive} className="w-full justify-start" asChild>
-            <span>
-              <category.icon className="h-4 w-4 shrink-0" />
-              <span className="truncate">{category.name}</span>
-            </span>
+        <Link href={`/category/${category.slug}`} asChild>
+          <SidebarMenuButton isActive={isActive} className="w-full justify-start">
+            <category.icon className="h-4 w-4 shrink-0" />
+            <span className="truncate">{category.name}</span>
           </SidebarMenuButton>
         </Link>
       </SidebarMenuItem>
